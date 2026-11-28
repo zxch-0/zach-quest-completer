@@ -64,7 +64,7 @@ namespace ZachFreeOrbs
 
             if (_input.Text.Length == 0)
             {
-                Theme.Text(g, "Search a game, executable or alias…", Theme.Body, Theme.TextFaint,
+                Theme.DrawText(g, "Search a game, executable or alias…", Theme.Body, Theme.TextFaint,
                     new RectangleF(42, 0, Width - 150, Height), StringAlignment.Near);
             }
 
@@ -72,7 +72,7 @@ namespace ZachFreeOrbs
             SizeF size = g.MeasureString(count, Theme.Tiny);
             RectangleF pill = new RectangleF(Width - 74, (Height - 18) / 2f, size.Width + 14, 18);
             Theme.FillRound(g, pill, 9f, Color.FromArgb(20, 255, 255, 255));
-            Theme.Text(g, count, Theme.Tiny, Theme.TextFaint, pill, StringAlignment.Center);
+            Theme.DrawText(g, count, Theme.Tiny, Theme.TextFaint, pill, StringAlignment.Center);
 
             RectangleF dice = new RectangleF(Width - 40, (Height - 32) / 2f, 32, 32);
             Theme.FillRound(g, dice, 10f, Color.FromArgb(12, 255, 255, 255));

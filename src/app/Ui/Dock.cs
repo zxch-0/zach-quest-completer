@@ -48,18 +48,18 @@ namespace ZachFreeOrbs
 
             RectangleF sessionsBlock = new RectangleF(0, y, Width - 1, 150);
             PaintBlock(g, sessionsBlock);
-            Theme.Text(g, "SESSIONS", Theme.H2, Theme.TextDim, new RectangleF(14, y + 10, 160, 16), StringAlignment.Near);
+            Theme.DrawText(g, "SESSIONS", Theme.H2, Theme.TextDim, new RectangleF(14, y + 10, 160, 16), StringAlignment.Near);
 
             if (_sessions.Count > 0)
             {
-                Theme.Text(g, "stop all", Theme.Tiny, Theme.Accent2,
+                Theme.DrawText(g, "stop all", Theme.Tiny, Theme.Accent2,
                     new RectangleF(Width - 80, y + 10, 66, 16), StringAlignment.Far);
             }
 
             int row = y + 34;
             if (_sessions.Count == 0)
             {
-                Theme.TextWrapped(g, "No active session. Pick a game and launch it.", Theme.Small, Theme.TextFaint,
+                Theme.DrawTextWrapped(g, "No active session. Pick a game and launch it.", Theme.Small, Theme.TextFaint,
                     new RectangleF(14, row, Width - 28, 40));
                 row += 44;
             }
@@ -83,9 +83,9 @@ namespace ZachFreeOrbs
                         g.DrawArc(value, ring, -90f, Math.Max(2f, 360f * session.Progress));
                     }
 
-                    Theme.Text(g, session.Game.Name, Theme.Small, Theme.Text,
+                    Theme.DrawText(g, session.Game.Name, Theme.Small, Theme.Text,
                         new RectangleF(card.X + 46, card.Y + 6, card.Width - 78, 16), StringAlignment.Near);
-                    Theme.Text(g, Clock(session.Remaining) + " · pid " + session.Pid, Theme.Mono, Theme.TextFaint,
+                    Theme.DrawText(g, Clock(session.Remaining) + " · pid " + session.Pid, Theme.Mono, Theme.TextFaint,
                         new RectangleF(card.X + 46, card.Y + 22, card.Width - 78, 14), StringAlignment.Near);
 
                     Rectangle stop = new Rectangle((int)card.Right - 30, (int)card.Y + 10, 22, 22);
@@ -104,8 +104,8 @@ namespace ZachFreeOrbs
 
             RectangleF durationBlock = new RectangleF(0, y, Width - 1, 96);
             PaintBlock(g, durationBlock);
-            Theme.Text(g, "QUEST DURATION", Theme.H2, Theme.TextDim, new RectangleF(14, y + 10, 180, 16), StringAlignment.Near);
-            Theme.Text(g, _duration + " min", Theme.Tiny, Theme.Text, new RectangleF(Width - 66, y + 10, 52, 16), StringAlignment.Far);
+            Theme.DrawText(g, "QUEST DURATION", Theme.H2, Theme.TextDim, new RectangleF(14, y + 10, 180, 16), StringAlignment.Near);
+            Theme.DrawText(g, _duration + " min", Theme.Tiny, Theme.Text, new RectangleF(Width - 66, y + 10, 52, 16), StringAlignment.Far);
 
             _track = new Rectangle(16, y + 40, Width - 32, 5);
             using (LinearGradientBrush brush = new LinearGradientBrush(new Rectangle(_track.X, _track.Y, Math.Max(1, _track.Width), 6), Theme.Accent, Theme.Accent2, 0f))
@@ -123,7 +123,7 @@ namespace ZachFreeOrbs
                 g.DrawEllipse(halo, thumbX - 7f, _track.Y - 5f, 15, 15);
             }
 
-            Theme.TextWrapped(g, "Discord validates a game quest after 15 minutes. The runner stops on its own at the end.",
+            Theme.DrawTextWrapped(g, "Discord validates a game quest after 15 minutes. The runner stops on its own at the end.",
                 Theme.Tiny, Theme.TextFaint, new RectangleF(14, y + 56, Width - 28, 32));
 
             y += 106;
@@ -135,8 +135,8 @@ namespace ZachFreeOrbs
                 pen.DashStyle = DashStyle.Dash;
                 g.DrawPath(pen, path);
             }
-            Theme.Text(g, "GOOD TO KNOW", Theme.H2, Theme.TextDim, new RectangleF(14, y + 12, 200, 16), StringAlignment.Near);
-            Theme.TextWrapped(g, "• Discord must be running, not in Invisible mode.\n• One game at a time is enough.\n• Stand-in files live in the app data folder.",
+            Theme.DrawText(g, "GOOD TO KNOW", Theme.H2, Theme.TextDim, new RectangleF(14, y + 12, 200, 16), StringAlignment.Near);
+            Theme.DrawTextWrapped(g, "• Discord must be running, not in Invisible mode.\n• One game at a time is enough.\n• Stand-in files live in the app data folder.",
                 Theme.Tiny, Theme.TextFaint, new RectangleF(14, y + 34, Width - 28, 66));
         }
 
