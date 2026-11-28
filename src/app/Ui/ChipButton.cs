@@ -51,7 +51,7 @@ namespace ZachFreeOrbs
 
             Theme.FillRound(g, box, 11f, fill);
             Theme.StrokeRound(g, box, 11f, line, 1f);
-            Theme.Text(g, Text, Font, text, box, StringAlignment.Center);
+            Theme.DrawText(g, Text, Font, text, box, StringAlignment.Center);
         }
     }
 }
