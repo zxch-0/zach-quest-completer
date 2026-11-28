@@ -96,7 +96,7 @@ namespace ZachFreeOrbs
             _close.Click += (s, e) => Close();
             _settings.Click += (s, e) => OpenSettings();
 
-            _engine.Changed += () => { if (IsHandleCreated) BeginInvoke(new Action(RefreshList)); };
+            _engine.Changed += () => PostRefresh();
             _engine.Completed += session => OnCompleted(session);
 
             _frame = new Timer { Interval = 33 };
@@ -119,10 +119,19 @@ namespace ZachFreeOrbs
 
         private void RoundCorners()
         {
-            using (System.Drawing.Drawing2D.GraphicsPath path =
-                Theme.Round(new Rectangle(0, 0, Width, Height), 14f))
+            try
             {
-                Region = new Region(path);
+                if (Width <= 0 || Height <= 0) return;
+                using (System.Drawing.Drawing2D.GraphicsPath path =
+                    Theme.Round(new Rectangle(0, 0, Width, Height), 14f))
+                {
+                    Region previous = Region;
+                    Region = new Region(path);
+                    if (previous != null) previous.Dispose();
+                }
+            }
+            catch
+            {
             }
         }
 
@@ -135,8 +144,19 @@ namespace ZachFreeOrbs
             _discord.Start();
             LayoutChildren();
             CheckDiscord();
-            RefreshList();
-            _catalog.LoadAsync().ContinueWith(task => BeginInvoke(new Action(RefreshList)));
+            _catalog.LoadAsync().ContinueWith(task => PostRefresh());
+        }
+
+        protected override void OnShown(EventArgs e)
+        {
+            base.OnShown(e);
+            try
+            {
+                RefreshList();
+            }
+            catch
+            {
+            }
         }
 
         private async void CheckDiscord()
@@ -146,9 +166,16 @@ namespace ZachFreeOrbs
                 try { return Process.GetProcessesByName("Discord").Length > 0; }
                 catch { return false; }
             });
+            if (IsDisposed || !IsHandleCreated) return;
             if (found == _discordOn) return;
             _discordOn = found;
-            Invalidate(new Rectangle(0, 54, Width, 90));
+            try
+            {
+                Invalidate(new Rectangle(0, 54, Width, 90));
+            }
+            catch
+            {
+            }
         }
 
         private void ToggleMaximize()
@@ -195,6 +222,18 @@ namespace ZachFreeOrbs
 
             _toasts.SetBounds(pad, Height - 150, Width - pad * 2, 130);
             if (_overlay != null) _overlay.SetBounds(0, 0, Width, Height);
+        }
+
+        private void PostRefresh()
+        {
+            if (IsDisposed || !IsHandleCreated) return;
+            try
+            {
+                BeginInvoke(new Action(RefreshList));
+            }
+            catch
+            {
+            }
         }
 
         private void RefreshList()
@@ -300,7 +339,7 @@ namespace ZachFreeOrbs
             _overlay = new SettingsOverlay(_prefs);
             _overlay.CloseRequested += CloseSettings;
             _overlay.OpenFolderRequested += OpenFolder;
-            _overlay.RefreshRequested += () => { _toasts.Push("Refreshing the catalogue…", ToastKind.Info); _catalog.LoadAsync().ContinueWith(task => BeginInvoke(new Action(RefreshList))); };
+            _overlay.RefreshRequested += () => { _toasts.Push("Refreshing the catalogue…", ToastKind.Info); _catalog.LoadAsync().ContinueWith(task => PostRefresh()); };
             _overlay.CleanRequested += CleanRunners;
             _overlay.PrefsChanged += () => { PrefsStore.Save(_prefs); _dock.Duration = Math.Min(60, _prefs.Duration); Invalidate(); };
             _overlay.SetBounds(0, 0, Width, Height);
@@ -362,8 +401,21 @@ namespace ZachFreeOrbs
 
         protected override void OnPaint(PaintEventArgs e)
         {
-            Graphics g = e.Graphics;
-            Theme.Prepare(g);
+            base.OnPaint(e);
+            try
+            {
+                PaintSurface(e.Graphics);
+            }
+            catch
+            {
+            }
+        }
+
+        private void PaintSurface(Graphics g)
+        {
+            try
+            {
+                Theme.Prepare(g);
 
             if (_prefs.Effects) _aurora.Paint(g, ClientRectangle);
             else using (SolidBrush brush = new SolidBrush(Theme.Bg)) g.FillRectangle(brush, ClientRectangle);
@@ -403,8 +455,12 @@ namespace ZachFreeOrbs
                 Theme.Tiny, _discordOn ? Color.FromArgb(157, 245, 191) : Theme.TextDim,
                 new RectangleF(status.X + 24, status.Y, status.Width - 30, status.Height), StringAlignment.Near);
 
-            Theme.DrawText(g, _catalog.All.Count + " detectable games · " + _engine.Snapshot().Count + " active session(s)",
-                Theme.Tiny, Theme.TextFaint, new RectangleF(18, Height - 34, 420, 16), StringAlignment.Near);
+                Theme.DrawText(g, _catalog.All.Count + " detectable games · " + _engine.Snapshot().Count + " active session(s)",
+                    Theme.Tiny, Theme.TextFaint, new RectangleF(18, Height - 34, 420, 16), StringAlignment.Near);
+            }
+            catch
+            {
+            }
         }
 
         protected override void OnFormClosing(FormClosingEventArgs e)

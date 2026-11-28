@@ -40,9 +40,22 @@ namespace ZachFreeOrbs
 
         protected override void OnPaint(PaintEventArgs e)
         {
-            Graphics g = e.Graphics;
-            Theme.Prepare(g);
-            _stopButtons.Clear();
+            base.OnPaint(e);
+            try
+            {
+                PaintDock(e.Graphics);
+            }
+            catch
+            {
+            }
+        }
+
+        private void PaintDock(Graphics g)
+        {
+            try
+            {
+                Theme.Prepare(g);
+                _stopButtons.Clear();
 
             int y = 4;
 
@@ -136,8 +149,12 @@ namespace ZachFreeOrbs
                 g.DrawPath(pen, path);
             }
             Theme.DrawText(g, "GOOD TO KNOW", Theme.H2, Theme.TextDim, new RectangleF(14, y + 12, 200, 16), StringAlignment.Near);
-            Theme.DrawTextWrapped(g, "• Discord must be running, not in Invisible mode.\n• One game at a time is enough.\n• Stand-in files live in the app data folder.",
-                Theme.Tiny, Theme.TextFaint, new RectangleF(14, y + 34, Width - 28, 66));
+                Theme.DrawTextWrapped(g, "• Discord must be running, not in Invisible mode.\n• One game at a time is enough.\n• Stand-in files live in the app data folder.",
+                    Theme.Tiny, Theme.TextFaint, new RectangleF(14, y + 34, Width - 28, 66));
+            }
+            catch
+            {
+            }
         }
 
         private void PaintBlock(Graphics g, RectangleF block)

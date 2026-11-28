@@ -101,8 +101,21 @@ namespace ZachFreeOrbs
 
         protected override void OnPaint(PaintEventArgs e)
         {
-            Graphics g = e.Graphics;
-            Theme.Prepare(g);
+            base.OnPaint(e);
+            try
+            {
+                PaintGrid(e.Graphics);
+            }
+            catch
+            {
+            }
+        }
+
+        private void PaintGrid(Graphics g)
+        {
+            try
+            {
+                Theme.Prepare(g);
 
             using (SolidBrush back = new SolidBrush(Theme.Bg))
             {
@@ -136,7 +149,11 @@ namespace ZachFreeOrbs
                 }
             }
 
-            g.ResetTransform();
+                g.ResetTransform();
+            }
+            catch
+            {
+            }
         }
 
         private void PaintEmpty(Graphics g)
