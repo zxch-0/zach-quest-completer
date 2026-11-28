@@ -127,6 +127,7 @@ namespace ZachFreeOrbs
             {
                 for (int attempt = 0; attempt < 2; attempt++)
                 {
+                    Exception failure = null;
                     try
                     {
                         string payload = await FetchAsync(endpoint).ConfigureAwait(false);
@@ -135,7 +136,12 @@ namespace ZachFreeOrbs
                     }
                     catch (Exception err)
                     {
-                        last = err;
+                        failure = err;
+                    }
+
+                    if (failure != null)
+                    {
+                        last = failure;
                         await Task.Delay(400).ConfigureAwait(false);
                     }
                 }
