@@ -2,71 +2,74 @@
 
 Desktop app that **finishes Discord Quests without installing the games**.
 
-Zach Free Orbs uses the same approach as `discord-quest-completer`: it creates tiny stand-in
-executables carrying the exact game executable name, launches them from the right folder, and
-Discord detects them as a real running game. The interface is fully rebuilt: glassmorphism,
-animated aurora, virtualized grid, session dock with progress rings.
+Download the zip, double-click `Install.cmd`, done. **No Rust, no Node, no package manager, no
+build server.** The app is compiled on your machine by the .NET Framework compiler that already
+ships with Windows 10 and 11.
+
+## Install
+
+1. Download the repository zip.
+2. Right-click the zip → **Properties** → check **Unblock** (Windows marks downloaded archives).
+3. Extract it anywhere.
+4. Double-click `Install.cmd`.
+
+The installer builds the app, puts it in `%LOCALAPPDATA%\ZachFreeOrbs`, creates Desktop and Start
+Menu shortcuts, registers a proper uninstaller, and launches it. Nothing is written outside your
+user profile and no administrator rights are needed.
+
+If SmartScreen shows up, choose **More info → Run anyway**: the binary is compiled locally and is
+not code-signed.
+
+## Uninstall
+
+Settings → Apps → *Zach Free Orbs (private)* → Uninstall, or run `Uninstall.cmd` from the install
+folder.
+
+## Use
+
+1. Start Discord and leave it visible (not Invisible).
+2. Open the quest in Discord and note which game it asks for.
+3. Find that game in the app, pick a duration, hit **Launch**.
+4. Wait for the timer. The runner stops on its own and the quest validates.
+
+One game at a time is enough. The stand-in files live in `%LOCALAPPDATA%\ZachFreeOrbs\games` and can
+be wiped from the settings.
 
 ## How it works
 
 1. The app fetches the list of **detectable** games from the Discord API
-   (`/api/v9/applications/detectable`) and caches it locally.
-2. When a session starts, it copies a ~130 KB runner under the game executable name, inside
-   `app-data/games/<game-id>/<sub-folder>/<exe>`.
-3. The runner opens a small window and stays alive. Discord sees it running.
-4. A timer (15 min by default) stops the runner automatically and cleanly.
+   (`/api/v9/applications/detectable`) and caches it.
+2. Launching a game copies a tiny stand-in executable under the exact game executable name, inside
+   `games\<game-id>\<sub-folder>\<exe>`.
+3. The stand-in opens a small window and stays alive, so Discord sees the game running.
+4. A timer kills it cleanly when the duration is over.
 
-One active game is enough. Discord must be running, outside Invisible mode.
-
-## Install (end user)
-
-1. Download the latest release (NSIS or MSI installer).
-2. Install and open the app.
-3. Find the quest in Discord, pick the matching game here, hit **Launch**.
-4. Wait for the timer to finish, then claim the reward in Discord.
-
-## Development
-
-Requirements: stable Rust, Node 20+, pnpm, and the Tauri system dependencies.
-
-    pnpm install
-    pnpm build:runner
-    pnpm fetch:games
-    pnpm tauri icon public/logo.svg
-    pnpm tauri dev
-
-`pnpm build:runner` compiles the Windows runner into `src-tauri/resources`. `pnpm fetch:games`
-writes a bundled offline catalogue. `pnpm tauri icon` regenerates the icon set (needed before a
-first `pnpm tauri build`).
-
-Production build:
-
-    pnpm tauri build
-
-## Architecture
+## Layout
 
 | Path | Purpose |
 | --- | --- |
-| `src/` | Vue 3 + TypeScript interface (virtualized grid, dock, settings) |
-| `src-tauri/src/commands.rs` | Tauri commands: catalogue, sessions, folder, Discord detection |
-| `src-tauri/src/process.rs` | Registry of spawned processes and clean shutdown |
-| `src-tauri/src/rpc.rs` | Experimental Rich Presence over the Discord IPC |
-| `src-win/` | Stand-in Win32 runner in plain Rust (FFI, no dependency) |
-| `scripts/` | Runner build and catalogue fetching |
+| `Install.cmd` | Compiles and installs everything |
+| `Uninstall.cmd` | Removes app, shortcuts and registry entry |
+| `Build.cmd` | Local build into `dist\app` (no install) |
+| `pack.cmd` | Produces a distributable zip |
+| `src/app/` | Application (WinForms, GDI+ effects, quest engine) |
+| `src/runner/` | Stand-in process shown to Discord |
 
-## Platforms
+## Requirements
 
-- **Windows 10/11**: full support (native runner, stand-in window).
-- **Linux / macOS**: fallback support. The runner is then a copy of `sleep` renamed to the target
-  executable, which is enough for Discord's process detection on those systems.
+- Windows 10 or 11, 64-bit
+- .NET Framework 4.8 (preinstalled on Windows 10 1903+ and Windows 11)
+
+Nothing else. The app targets `anycpu` and only uses in-box assemblies.
 
 ## Notes
 
-- Stand-in files accumulate in the app data folder; **Clean runners** in the settings removes them.
-- **Rich Presence** is experimental: it publishes an activity through the Discord IPC with an
-  application ID, but does not validate quests on its own.
-- Visual effects can be disabled in the settings for low-end machines.
+- **Rich Presence** is experimental: it publishes an activity over the Discord IPC, but does not
+  validate quests on its own.
+- Visual effects (animated aurora, cursor glow, card reveals) can be disabled in the settings; the
+  grid stays virtualized and only paints visible rows either way.
+- Independent project, not affiliated with Discord Inc.
 
 ## License
 
-MIT. Independent project, not affiliated with Discord Inc.
+MIT.
