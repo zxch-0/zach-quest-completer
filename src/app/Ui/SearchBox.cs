@@ -20,7 +20,7 @@ namespace ZachFreeOrbs
             _input = new TextBox
             {
                 BorderStyle = BorderStyle.None,
-                BackColor = Color.FromArgb(20, 20, 28),
+                BackColor = Color.FromArgb(19, 12, 15),
                 ForeColor = Theme.Text,
                 Font = Theme.Body
             };
@@ -57,10 +57,10 @@ namespace ZachFreeOrbs
         {
             Graphics g = e.Graphics;
             Theme.Prepare(g);
-            _input.BackColor = Color.FromArgb(20, 20, 28);
+            _input.BackColor = Color.FromArgb(19, 12, 15);
 
             RectangleF box = new RectangleF(0, 0, Width - 1, Height - 1);
-            Theme.FillRound(g, box, 15f, Color.FromArgb(20, 20, 28));
+            Theme.FillRound(g, box, 15f, Color.FromArgb(19, 12, 15));
             Theme.StrokeRound(g, box, 15f, BorderColor(), 1f);
 
             using (Pen pen = new Pen(Theme.TextFaint, 1.6f))

@@ -38,7 +38,9 @@ be wiped from the settings.
 ## How it works
 
 1. The app fetches the list of **detectable** games from the Discord API
-   (`/api/v9/applications/detectable`) and caches it.
+   (`/api/v9/applications/detectable`), the same source the original project uses. The installer
+   already seeds that list, and every successful refresh caches it, so the catalogue survives
+   offline starts.
 2. Launching a game copies a tiny stand-in executable under the exact game executable name, inside
    `games\<game-id>\<sub-folder>\<exe>`.
 3. The stand-in opens a small window and stays alive, so Discord sees the game running.

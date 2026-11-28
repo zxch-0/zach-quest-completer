@@ -12,7 +12,11 @@ namespace ZachFreeOrbs
 {
     internal sealed class Catalog
     {
-        private const string Endpoint = "https://discord.com/api/v9/applications/detectable";
+        private static readonly string[] Endpoints =
+        {
+            "https://discord.com/api/v9/applications/detectable",
+            "https://discord.com/api/v10/applications/detectable"
+        };
 
         public List<Game> All = new List<Game>();
         public HashSet<string> Favorites = new HashSet<string>();
@@ -92,13 +96,18 @@ namespace ZachFreeOrbs
             Error = string.Empty;
             try
             {
+                if (All.Count == 0) LoadSeed();
                 if (All.Count == 0) LoadCache();
-                string payload = await DownloadAsync().ConfigureAwait(false);
-                List<Game> fresh = Parse(payload);
+
+                List<Game> fresh = await DownloadAsync().ConfigureAwait(false);
                 if (fresh.Count > 0)
                 {
                     All = fresh;
-                    try { File.WriteAllText(Paths.CatalogCache, payload, Encoding.UTF8); } catch { }
+                    try { File.WriteAllText(Paths.CatalogCache, Serialize(fresh), Encoding.UTF8); } catch { }
+                }
+                else if (All.Count == 0)
+                {
+                    Error = "Discord returned an empty catalogue.";
                 }
             }
             catch (Exception err)
@@ -111,14 +120,53 @@ namespace ZachFreeOrbs
             }
         }
 
-        private static async Task<string> DownloadAsync()
+        private static async Task<List<Game>> DownloadAsync()
+        {
+            Exception last = null;
+            foreach (string endpoint in Endpoints)
+            {
+                for (int attempt = 0; attempt < 2; attempt++)
+                {
+                    try
+                    {
+                        string payload = await FetchAsync(endpoint).ConfigureAwait(false);
+                        List<Game> games = Parse(payload);
+                        if (games.Count > 0) return games;
+                    }
+                    catch (Exception err)
+                    {
+                        last = err;
+                        await Task.Delay(400).ConfigureAwait(false);
+                    }
+                }
+            }
+            if (last != null) throw last;
+            return new List<Game>();
+        }
+
+        private static async Task<string> FetchAsync(string endpoint)
         {
             using (WebClient client = new WebClient())
             {
-                client.Headers[HttpRequestHeader.UserAgent] = "ZachFreeOrbs/1.0";
+                client.Headers[HttpRequestHeader.UserAgent] =
+                    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36";
                 client.Headers[HttpRequestHeader.Accept] = "application/json";
+                client.Headers[HttpRequestHeader.AcceptLanguage] = "en-US,en;q=0.9";
                 client.Encoding = Encoding.UTF8;
-                return await client.DownloadStringTaskAsync(Endpoint).ConfigureAwait(false);
+                return await client.DownloadStringTaskAsync(new Uri(endpoint)).ConfigureAwait(false);
+            }
+        }
+
+        private void LoadSeed()
+        {
+            try
+            {
+                if (!File.Exists(Paths.CatalogSeed)) return;
+                List<Game> seed = Parse(File.ReadAllText(Paths.CatalogSeed, Encoding.UTF8));
+                if (seed.Count > 0) All = seed;
+            }
+            catch
+            {
             }
         }
 
@@ -133,6 +181,37 @@ namespace ZachFreeOrbs
             catch
             {
             }
+        }
+
+        private static string Serialize(List<Game> games)
+        {
+            List<Dictionary<string, object>> rows = new List<Dictionary<string, object>>();
+            foreach (Game game in games)
+            {
+                List<Dictionary<string, object>> executables = new List<Dictionary<string, object>>();
+                foreach (Executable executable in game.Executables)
+                {
+                    executables.Add(new Dictionary<string, object>
+                    {
+                        { "os", executable.Os },
+                        { "name", executable.Name }
+                    });
+                }
+
+                rows.Add(new Dictionary<string, object>
+                {
+                    { "id", game.Id },
+                    { "name", game.Name },
+                    { "aliases", game.Aliases },
+                    { "icon", game.Icon },
+                    { "hook", game.Hook },
+                    { "executables", executables }
+                });
+            }
+
+            JavaScriptSerializer serializer = new JavaScriptSerializer();
+            serializer.MaxJsonLength = int.MaxValue;
+            return serializer.Serialize(rows);
         }
 
         public static List<Game> Parse(string json)

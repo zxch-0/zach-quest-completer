@@ -1,6 +1,7 @@
 using System;
 using System.Diagnostics;
 using System.IO;
+using System.Net;
 using System.Text;
 using System.Threading;
 using System.Windows.Forms;
@@ -23,6 +24,10 @@ namespace ZachFreeOrbs
                             MessageBoxButtons.OK, MessageBoxIcon.Information);
                         return;
                     }
+
+                    ServicePointManager.SecurityProtocol =
+                        SecurityProtocolType.Tls12 | (SecurityProtocolType)12288;
+                    ServicePointManager.DefaultConnectionLimit = 8;
 
                     Application.EnableVisualStyles();
                     Application.SetCompatibleTextRenderingDefault(false);
