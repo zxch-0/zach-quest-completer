@@ -437,18 +437,24 @@ namespace ZachFreeOrbs
                 g.DrawArc(pen, mark.X + 9, mark.Y + 9, 12, 12, 0f, 280f);
             }
 
-            Theme.DrawText(g, "Zach", Theme.H1, Theme.Text, new RectangleF(58, 12, 60, 30), StringAlignment.Near);
-            Theme.DrawText(g, "Free Orbs", Theme.H1, Theme.TextDim, new RectangleF(92, 12, 120, 30), StringAlignment.Near);
+            SizeF firstName = g.MeasureString("Zach", Theme.H1);
+            SizeF secondName = g.MeasureString("Free Orbs", Theme.H1);
+            float nameX = 58f;
 
-            RectangleF tag = new RectangleF(184, 20, 48, 16);
+            Theme.DrawText(g, "Zach", Theme.H1, Theme.Text, new RectangleF(nameX, 12, firstName.Width + 4f, 30), StringAlignment.Near);
+            nameX += firstName.Width + 1f;
+            Theme.DrawText(g, "Free Orbs", Theme.H1, Theme.TextDim, new RectangleF(nameX, 12, secondName.Width + 6f, 30), StringAlignment.Near);
+            nameX += secondName.Width + 8f;
+
+            RectangleF tag = new RectangleF(nameX, 20, 48, 16);
             Theme.FillRound(g, tag, 8f, Color.FromArgb(18, Theme.Accent2));
             Theme.DrawText(g, "private", Theme.Tiny, Theme.Accent2, tag, StringAlignment.Center);
 
             Theme.DrawText(g, "Finish your quests.", Theme.H1, Theme.Text,
-                new RectangleF(18, 64, 520, 30), StringAlignment.Near);
+                new RectangleF(18, 66, 520, 32), StringAlignment.Near);
             Theme.DrawText(g, "Without installing a single game. Pick one, launch it, let it run "
                 + _prefs.Duration + " minutes.", Theme.Small, Theme.TextFaint,
-                new RectangleF(18, 92, 560, 20), StringAlignment.Near);
+                new RectangleF(18, 100, 560, 18), StringAlignment.Near);
 
             RectangleF status = new RectangleF(Width - 190, 74, 172, 26);
             Theme.FillRound(g, status, 13f, _discordOn ? Color.FromArgb(22, Theme.Good) : Theme.Surface);

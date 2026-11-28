@@ -45,6 +45,11 @@ namespace ZachFreeOrbs
             get { return Path.Combine(DataDir, "games.json"); }
         }
 
+        public static string CatalogSeed
+        {
+            get { return Path.Combine(DataDir, "games.seed.json"); }
+        }
+
         public static void Ensure()
         {
             Directory.CreateDirectory(DataDir);

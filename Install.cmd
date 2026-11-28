@@ -25,7 +25,7 @@ set "CSC=%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
 if not exist "%CSC%" set "CSC=%WINDIR%\Microsoft.NET\Framework\v4.0.30319\csc.exe"
 if not exist "%CSC%" goto nocsc
 
-echo   [1/5] Preparing folders...
+echo   [1/6] Preparing folders...
 if exist "%TARGET%\ZachFreeOrbs.exe" (
   taskkill /IM ZachFreeOrbs.exe /F >nul 2>&1
   timeout /t 1 >nul
@@ -35,17 +35,21 @@ if not exist "%TARGET%\data" mkdir "%TARGET%\data"
 if not exist "%TARGET%\data\icons" mkdir "%TARGET%\data\icons"
 if not exist "%TARGET%\games" mkdir "%TARGET%\games"
 
-echo   [2/5] Building the application...
+echo   [2/6] Building the application...
 set "FILES="
 for /r "%SRC%\src\app" %%F in (*.cs) do set "FILES=!FILES! "%%F""
 "%CSC%" /nologo /target:winexe /optimize+ /platform:anycpu /out:"%TARGET%\ZachFreeOrbs.exe" /r:System.dll /r:System.Core.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll /r:System.Web.Extensions.dll %FILES%
 if errorlevel 1 goto buildfail
 
-echo   [3/5] Building the stand-in runner...
+echo   [3/6] Building the stand-in runner...
 "%CSC%" /nologo /target:winexe /optimize+ /platform:anycpu /out:"%TARGET%\runner.exe" /r:System.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll "%SRC%\src\runner\Runner.cs"
 if errorlevel 1 goto buildfail
 
-echo   [4/5] Creating shortcuts...
+echo   [4/6] Fetching the Discord game catalogue...
+powershell -NoProfile -ExecutionPolicy Bypass -Command ^
+  "try { [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; $c=New-Object Net.WebClient; $c.Headers.Add('user-agent','Mozilla/5.0'); $c.Headers.Add('accept','application/json'); $j=$c.DownloadString('https://discord.com/api/v9/applications/detectable'); if ($j.Length -gt 100) { $j | Set-Content -Encoding UTF8 '%TARGET%\data\games.seed.json' } } catch { }" >nul 2>&1
+
+echo   [5/6] Creating shortcuts...
 powershell -NoProfile -ExecutionPolicy Bypass -Command ^
   "$s=New-Object -ComObject WScript.Shell;" ^
   "$d=$s.CreateShortcut([Environment]::GetFolderPath('Desktop')+'\Zach Free Orbs.lnk');" ^
@@ -57,7 +61,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command ^
 copy /y "%SRC%\Uninstall.cmd" "%TARGET%\Uninstall.cmd" >nul
 copy /y "%SRC%\LICENSE" "%TARGET%\LICENSE.txt" >nul 2>&1
 
-echo   [5/5] Registering the uninstaller...
+echo   [6/6] Registering the uninstaller...
 reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\ZachFreeOrbs" /v DisplayName /t REG_SZ /d "Zach Free Orbs (private)" /f >nul
 reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\ZachFreeOrbs" /v DisplayVersion /t REG_SZ /d "1.0.0" /f >nul
 reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\ZachFreeOrbs" /v Publisher /t REG_SZ /d "Zach Free Orbs" /f >nul

@@ -170,7 +170,7 @@ namespace ZachFreeOrbs
             string body = _loading
                 ? "Discord is returning the list of detectable games. This takes a few seconds."
                 : (_error.Length > 0
-                    ? "The catalogue could not be loaded. Check your connection and try again."
+                    ? _error + " — open Settings and use Refresh catalogue."
                     : "Try another game name, clear the favorites filter, or use a shorter search.");
 
             Theme.DrawText(g, title, Theme.H1, Theme.Text, new RectangleF(0, centerY + 50, ClientSize.Width, 28), StringAlignment.Center);
