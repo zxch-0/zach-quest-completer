@@ -58,7 +58,7 @@ namespace ZachFreeOrbs
             _toggleKeys.Clear();
 
             int y = _panel.Y + 56;
-            y = Row(g, y, "Visual effects", "Animated aurora, cursor glow, reveals. Off keeps it flat.", "effects", _prefs.Effects);
+            y = Row(g, y, "Visual effects", "Embers, red spotlight, reveals. Off keeps it flat.", "effects", _prefs.Effects);
             y = Row(g, y, "Sounds", "Short feedback on launch and on completion.", "sound", _prefs.Sound);
 
             Theme.DrawText(g, "Default duration", Theme.Small, Theme.Text, new Rectangle(_panel.X + 20, y, 200, 16), StringAlignment.Near);

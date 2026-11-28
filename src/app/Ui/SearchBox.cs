@@ -16,7 +16,6 @@ namespace ZachFreeOrbs
         {
             SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint | ControlStyles.ResizeRedraw, true);
             BackColor = Theme.Bg;
-            Height = 46;
 
             _input = new TextBox
             {
@@ -32,6 +31,7 @@ namespace ZachFreeOrbs
                 if (handler != null) handler(this, EventArgs.Empty);
             };
             Controls.Add(_input);
+            Height = 46;
         }
 
         public string Value
@@ -49,6 +49,7 @@ namespace ZachFreeOrbs
         protected override void OnResize(EventArgs e)
         {
             base.OnResize(e);
+            if (_input == null) return;
             _input.SetBounds(40, (Height - _input.Height) / 2, Math.Max(20, Width - 110), _input.Height);
         }
 

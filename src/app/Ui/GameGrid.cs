@@ -210,8 +210,8 @@ namespace ZachFreeOrbs
                 Theme.FillRound(g, box, 18f, brush);
             }
 
-            Color line = running ? Color.FromArgb(140, Theme.Accent2)
-                : hovered ? Theme.Hsl(hue, 0.7f, 0.66f, 120)
+            Color line = running ? Color.FromArgb(150, Theme.Accent)
+                : hovered ? Color.FromArgb(120, Theme.Accent)
                 : Theme.Border;
             Theme.StrokeRound(g, box, 18f, line, 1f);
 
@@ -221,7 +221,7 @@ namespace ZachFreeOrbs
                 {
                     using (PathGradientBrush glow = new PathGradientBrush(path))
                     {
-                        glow.CenterColor = Theme.Hsl(hue, 0.9f, 0.62f, 46);
+                        glow.CenterColor = Color.FromArgb(48, Theme.Accent);
                         glow.SurroundColors = new[] { Color.FromArgb(0, 0, 0, 0) };
                         g.FillPath(glow, path);
                     }
@@ -229,7 +229,7 @@ namespace ZachFreeOrbs
             }
 
             RectangleF icon = new RectangleF(box.X + 14, box.Y + 14, 42, 42);
-            using (LinearGradientBrush iconBrush = new LinearGradientBrush(icon, Theme.Hsl(hue, 0.7f, 0.55f, 90), Theme.Hsl(hue, 0.7f, 0.32f, 50), 90f))
+            using (LinearGradientBrush iconBrush = new LinearGradientBrush(icon, Theme.Hsl(hue, 0.52f, 0.46f, 95), Theme.Hsl(hue, 0.52f, 0.22f, 55), 90f))
             {
                 Theme.FillRound(g, icon, 13f, iconBrush);
             }
@@ -270,7 +270,7 @@ namespace ZachFreeOrbs
             }
 
             Rectangle launch = new Rectangle((int)box.Right - 88, (int)box.Bottom - 42, 74, 28);
-            using (LinearGradientBrush brush = new LinearGradientBrush(launch, Color.White, Color.FromArgb(207, 201, 255), 0f))
+            using (LinearGradientBrush brush = new LinearGradientBrush(launch, Color.White, Color.FromArgb(255, 200, 190), 0f))
             {
                 Theme.FillRound(g, launch, 9f, brush);
             }

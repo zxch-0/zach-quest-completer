@@ -37,13 +37,13 @@ namespace ZachFreeOrbs
             Graphics g = e.Graphics;
             Theme.Prepare(g);
 
-            using (LinearGradientBrush brush = new LinearGradientBrush(ClientRectangle, Color.FromArgb(22, 16, 34), Color.FromArgb(6, 6, 10), 90f))
+            using (LinearGradientBrush brush = new LinearGradientBrush(ClientRectangle, Color.FromArgb(34, 8, 14), Color.FromArgb(5, 3, 4), 90f))
             {
                 g.FillRectangle(brush, ClientRectangle);
             }
 
             float cx = Width / 2f;
-            using (SolidBrush halo = new SolidBrush(Color.FromArgb(60, Theme.Accent)))
+            using (SolidBrush halo = new SolidBrush(Color.FromArgb(80, Theme.Accent)))
             {
                 g.FillEllipse(halo, cx - 70, 26, 140, 140);
             }

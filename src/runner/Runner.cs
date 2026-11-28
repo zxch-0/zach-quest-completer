@@ -64,12 +64,12 @@ namespace ZachRunner
             g.SmoothingMode = SmoothingMode.AntiAlias;
 
             using (LinearGradientBrush brush = new LinearGradientBrush(ClientRectangle,
-                Color.FromArgb(24, 20, 32), Color.FromArgb(11, 12, 16), 90f))
+                Color.FromArgb(32, 12, 16), Color.FromArgb(9, 6, 8), 90f))
             {
                 g.FillRectangle(brush, ClientRectangle);
             }
 
-            using (Pen ring = new Pen(Color.FromArgb(124, 92, 255), 3f))
+            using (Pen ring = new Pen(Color.FromArgb(255, 42, 74), 3f))
             {
                 ring.StartCap = LineCap.Round;
                 ring.EndCap = LineCap.Round;
@@ -80,7 +80,7 @@ namespace ZachRunner
             {
                 format.Alignment = StringAlignment.Center;
                 using (SolidBrush title = new SolidBrush(Color.FromArgb(242, 241, 247)))
-                using (SolidBrush sub = new SolidBrush(Color.FromArgb(34, 211, 238)))
+                using (SolidBrush sub = new SolidBrush(Color.FromArgb(255, 96, 60)))
                 using (Font titleFont = new Font("Segoe UI", 12f, FontStyle.Bold))
                 using (Font subFont = new Font("Segoe UI", 8.5f))
                 {
