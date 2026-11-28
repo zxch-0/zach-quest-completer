@@ -1,0 +1,15 @@
+node_modules
+dist
+dist-ssr
+.DS_Store
+*.local
+.vscode/*
+!.vscode/extensions.json
+
+src-tauri/target
+src-tauri/gen
+src-tauri/resources/runner-win.exe
+src-win/target
+src-win/Cargo.lock
+
+public/games.json
