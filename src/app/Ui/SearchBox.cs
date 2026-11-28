@@ -10,6 +10,7 @@ namespace ZachFreeOrbs
         private int _count;
 
         public event EventHandler DiceClicked;
+        public event EventHandler ValueChanged;
 
         public SearchBox()
         {
@@ -24,7 +25,12 @@ namespace ZachFreeOrbs
                 ForeColor = Theme.Text,
                 Font = Theme.Body
             };
-            _input.TextChanged += (s, e) => Invalidate();
+            _input.TextChanged += (s, e) =>
+            {
+                Invalidate();
+                EventHandler handler = ValueChanged;
+                if (handler != null) handler(this, EventArgs.Empty);
+            };
             Controls.Add(_input);
         }
 

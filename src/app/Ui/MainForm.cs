@@ -136,7 +136,7 @@ namespace ZachFreeOrbs
             LayoutChildren();
             CheckDiscord();
             RefreshList();
-            _ = _catalog.LoadAsync().ContinueWith(_ => BeginInvoke(new Action(RefreshList)));
+            _catalog.LoadAsync().ContinueWith(task => BeginInvoke(new Action(RefreshList)));
         }
 
         private async void CheckDiscord()
@@ -300,7 +300,7 @@ namespace ZachFreeOrbs
             _overlay = new SettingsOverlay(_prefs);
             _overlay.CloseRequested += CloseSettings;
             _overlay.OpenFolderRequested += OpenFolder;
-            _overlay.RefreshRequested += () => { _toasts.Push("Refreshing the catalogue…", ToastKind.Info); _ = _catalog.LoadAsync().ContinueWith(_ => BeginInvoke(new Action(RefreshList))); };
+            _overlay.RefreshRequested += () => { _toasts.Push("Refreshing the catalogue…", ToastKind.Info); _catalog.LoadAsync().ContinueWith(task => BeginInvoke(new Action(RefreshList))); };
             _overlay.CleanRequested += CleanRunners;
             _overlay.PrefsChanged += () => { PrefsStore.Save(_prefs); _dock.Duration = Math.Min(60, _prefs.Duration); Invalidate(); };
             _overlay.SetBounds(0, 0, Width, Height);
