@@ -86,7 +86,7 @@ namespace ZachFreeOrbs
                     : toast.Kind == ToastKind.Warn ? Theme.Gold
                     : Theme.Accent2;
                 Theme.FillRound(g, new RectangleF(box.X + 10, box.Y + 9, 3, 20), 2f, Color.FromArgb(alpha, accent));
-                Theme.Text(g, toast.Message, Theme.Small, Color.FromArgb(alpha, Theme.Text),
+                Theme.DrawText(g, toast.Message, Theme.Small, Color.FromArgb(alpha, Theme.Text),
                     new RectangleF(box.X + 22, box.Y, box.Width - 30, box.Height), StringAlignment.Near);
 
                 y += 44;

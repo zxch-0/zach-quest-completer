@@ -379,16 +379,16 @@ namespace ZachFreeOrbs
                 g.DrawArc(pen, mark.X + 9, mark.Y + 9, 12, 12, 0f, 280f);
             }
 
-            Theme.Text(g, "Zach", Theme.H1, Theme.Text, new RectangleF(58, 12, 60, 30), StringAlignment.Near);
-            Theme.Text(g, "Free Orbs", Theme.H1, Theme.TextDim, new RectangleF(92, 12, 120, 30), StringAlignment.Near);
+            Theme.DrawText(g, "Zach", Theme.H1, Theme.Text, new RectangleF(58, 12, 60, 30), StringAlignment.Near);
+            Theme.DrawText(g, "Free Orbs", Theme.H1, Theme.TextDim, new RectangleF(92, 12, 120, 30), StringAlignment.Near);
 
             RectangleF tag = new RectangleF(184, 20, 48, 16);
             Theme.FillRound(g, tag, 8f, Color.FromArgb(18, Theme.Accent2));
-            Theme.Text(g, "private", Theme.Tiny, Theme.Accent2, tag, StringAlignment.Center);
+            Theme.DrawText(g, "private", Theme.Tiny, Theme.Accent2, tag, StringAlignment.Center);
 
-            Theme.Text(g, "Finish your quests.", Theme.H1, Theme.Text,
+            Theme.DrawText(g, "Finish your quests.", Theme.H1, Theme.Text,
                 new RectangleF(18, 64, 520, 30), StringAlignment.Near);
-            Theme.Text(g, "Without installing a single game. Pick one, launch it, let it run "
+            Theme.DrawText(g, "Without installing a single game. Pick one, launch it, let it run "
                 + _prefs.Duration + " minutes.", Theme.Small, Theme.TextFaint,
                 new RectangleF(18, 92, 560, 20), StringAlignment.Near);
 
@@ -399,11 +399,11 @@ namespace ZachFreeOrbs
             {
                 g.FillEllipse(dot, status.X + 12, status.Y + 10, 6, 6);
             }
-            Theme.Text(g, _discordOn ? "Discord detected" : "Discord not found",
+            Theme.DrawText(g, _discordOn ? "Discord detected" : "Discord not found",
                 Theme.Tiny, _discordOn ? Color.FromArgb(157, 245, 191) : Theme.TextDim,
                 new RectangleF(status.X + 24, status.Y, status.Width - 30, status.Height), StringAlignment.Near);
 
-            Theme.Text(g, _catalog.All.Count + " detectable games · " + _engine.Snapshot().Count + " active session(s)",
+            Theme.DrawText(g, _catalog.All.Count + " detectable games · " + _engine.Snapshot().Count + " active session(s)",
                 Theme.Tiny, Theme.TextFaint, new RectangleF(18, Height - 34, 420, 16), StringAlignment.Near);
         }
 

@@ -49,10 +49,10 @@ namespace ZachFreeOrbs
             Theme.FillRound(g, _panel, 22f, Theme.SurfaceSolid);
             Theme.StrokeRound(g, _panel, 22f, Theme.BorderStrong, 1f);
 
-            Theme.Text(g, "Settings", Theme.H1, Theme.Text, new Rectangle(_panel.X + 20, _panel.Y + 16, 200, 26), StringAlignment.Near);
+            Theme.DrawText(g, "Settings", Theme.H1, Theme.Text, new Rectangle(_panel.X + 20, _panel.Y + 16, 200, 26), StringAlignment.Near);
             _close = new Rectangle(_panel.Right - 44, _panel.Y + 16, 26, 26);
             Theme.FillRound(g, _close, 9f, Color.FromArgb(16, 255, 255, 255));
-            Theme.Text(g, "×", Theme.H2, Theme.TextDim, _close, StringAlignment.Center);
+            Theme.DrawText(g, "×", Theme.H2, Theme.TextDim, _close, StringAlignment.Center);
 
             _toggles.Clear();
             _toggleKeys.Clear();
@@ -61,22 +61,22 @@ namespace ZachFreeOrbs
             y = Row(g, y, "Visual effects", "Animated aurora, cursor glow, reveals. Off keeps it flat.", "effects", _prefs.Effects);
             y = Row(g, y, "Sounds", "Short feedback on launch and on completion.", "sound", _prefs.Sound);
 
-            Theme.Text(g, "Default duration", Theme.Small, Theme.Text, new Rectangle(_panel.X + 20, y, 200, 16), StringAlignment.Near);
-            Theme.Text(g, "In minutes, between 1 and 180.", Theme.Tiny, Theme.TextFaint, new Rectangle(_panel.X + 20, y + 16, 240, 14), StringAlignment.Near);
+            Theme.DrawText(g, "Default duration", Theme.Small, Theme.Text, new Rectangle(_panel.X + 20, y, 200, 16), StringAlignment.Near);
+            Theme.DrawText(g, "In minutes, between 1 and 180.", Theme.Tiny, Theme.TextFaint, new Rectangle(_panel.X + 20, y + 16, 240, 14), StringAlignment.Near);
             _durationField = new Rectangle(_panel.Right - 120, y, 100, 30);
             Theme.FillRound(g, _durationField, 10f, Color.FromArgb(14, 255, 255, 255));
             Theme.StrokeRound(g, _durationField, 10f, Theme.Border, 1f);
-            Theme.Text(g, _prefs.Duration.ToString(), Theme.MonoBig, Theme.Text, _durationField, StringAlignment.Center);
+            Theme.DrawText(g, _prefs.Duration.ToString(), Theme.MonoBig, Theme.Text, _durationField, StringAlignment.Center);
             y += 52;
 
             y = Row(g, y, "Rich Presence (experimental)", "Publishes an activity over the Discord IPC.", "rpc", _prefs.Rpc);
 
-            Theme.Text(g, "Application ID", Theme.Small, Theme.Text, new Rectangle(_panel.X + 20, y, 200, 16), StringAlignment.Near);
-            Theme.Text(g, "Discord identifier used for the activity.", Theme.Tiny, Theme.TextFaint, new Rectangle(_panel.X + 20, y + 16, 260, 14), StringAlignment.Near);
+            Theme.DrawText(g, "Application ID", Theme.Small, Theme.Text, new Rectangle(_panel.X + 20, y, 200, 16), StringAlignment.Near);
+            Theme.DrawText(g, "Discord identifier used for the activity.", Theme.Tiny, Theme.TextFaint, new Rectangle(_panel.X + 20, y + 16, 260, 14), StringAlignment.Near);
             Rectangle idField = new Rectangle(_panel.Right - 220, y, 200, 30);
             Theme.FillRound(g, idField, 10f, Color.FromArgb(14, 255, 255, 255));
             Theme.StrokeRound(g, idField, 10f, Theme.Border, 1f);
-            Theme.Text(g, _prefs.RpcClientId.Length == 0 ? "356875221078245376" : _prefs.RpcClientId,
+            Theme.DrawText(g, _prefs.RpcClientId.Length == 0 ? "356875221078245376" : _prefs.RpcClientId,
                 Theme.Mono, _prefs.RpcClientId.Length == 0 ? Theme.TextFaint : Theme.Text, idField, StringAlignment.Center);
             y += 52;
 
@@ -87,14 +87,14 @@ namespace ZachFreeOrbs
             ActionButton(g, _refresh, "Refresh catalogue");
             ActionButton(g, _clean, "Clean runners");
 
-            Theme.Text(g, "Zach Free Orbs · private build, not affiliated with Discord", Theme.Tiny, Theme.TextFaint,
+            Theme.DrawText(g, "Zach Free Orbs · private build, not affiliated with Discord", Theme.Tiny, Theme.TextFaint,
                 new Rectangle(_panel.X, _panel.Bottom - 34, _panel.Width, 16), StringAlignment.Center);
         }
 
         private int Row(Graphics g, int y, string title, string description, string key, bool value)
         {
-            Theme.Text(g, title, Theme.Small, Theme.Text, new Rectangle(_panel.X + 20, y, 250, 16), StringAlignment.Near);
-            Theme.Text(g, description, Theme.Tiny, Theme.TextFaint, new Rectangle(_panel.X + 20, y + 16, 280, 14), StringAlignment.Near);
+            Theme.DrawText(g, title, Theme.Small, Theme.Text, new Rectangle(_panel.X + 20, y, 250, 16), StringAlignment.Near);
+            Theme.DrawText(g, description, Theme.Tiny, Theme.TextFaint, new Rectangle(_panel.X + 20, y + 16, 280, 14), StringAlignment.Near);
 
             Rectangle toggle = new Rectangle(_panel.Right - 58, y + 2, 38, 21);
             Theme.FillRound(g, toggle, 10f, value ? Theme.Accent : Color.FromArgb(36, 255, 255, 255));
@@ -113,7 +113,7 @@ namespace ZachFreeOrbs
         {
             Theme.FillRound(g, rect, 10f, Color.FromArgb(16, 255, 255, 255));
             Theme.StrokeRound(g, rect, 10f, Theme.Border, 1f);
-            Theme.Text(g, label, Theme.Tiny, Theme.TextDim, rect, StringAlignment.Center);
+            Theme.DrawText(g, label, Theme.Tiny, Theme.TextDim, rect, StringAlignment.Center);
         }
 
         protected override void OnMouseDown(MouseEventArgs e)

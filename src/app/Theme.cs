@@ -144,7 +144,7 @@ namespace ZachFreeOrbs
             return (parts[0][0].ToString() + parts[1][0].ToString()).ToUpperInvariant();
         }
 
-        public static void Text(Graphics g, string value, Font font, Color color, RectangleF rect, StringAlignment align)
+        public static void DrawText(Graphics g, string value, Font font, Color color, RectangleF rect, StringAlignment align)
         {
             using (SolidBrush brush = new SolidBrush(color))
             using (StringFormat format = new StringFormat())
@@ -156,7 +156,7 @@ namespace ZachFreeOrbs
             }
         }
 
-        public static void TextWrapped(Graphics g, string value, Font font, Color color, RectangleF rect)
+        public static void DrawTextWrapped(Graphics g, string value, Font font, Color color, RectangleF rect)
         {
             using (SolidBrush brush = new SolidBrush(color))
             using (StringFormat format = new StringFormat())

@@ -60,8 +60,8 @@ namespace ZachFreeOrbs
                 g.DrawArc(pen, mark.X + 17, mark.Y + 17, 22, 22, _phase * 57f, 250f);
             }
 
-            Theme.Text(g, "Zach Free Orbs", Theme.H1, Theme.Text, new RectangleF(0, 124, Width, 26), StringAlignment.Center);
-            Theme.Text(g, "Discord quests, without downloading the games.", Theme.Small, Theme.TextFaint,
+            Theme.DrawText(g, "Zach Free Orbs", Theme.H1, Theme.Text, new RectangleF(0, 124, Width, 26), StringAlignment.Center);
+            Theme.DrawText(g, "Discord quests, without downloading the games.", Theme.Small, Theme.TextFaint,
                 new RectangleF(0, 152, Width, 20), StringAlignment.Center);
 
             using (LinearGradientBrush brush = new LinearGradientBrush(new Rectangle(0, Height - 3, Width, 3), Theme.Accent, Theme.Accent2, 0f))

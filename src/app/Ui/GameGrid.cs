@@ -156,8 +156,8 @@ namespace ZachFreeOrbs
                     ? "The catalogue could not be loaded. Check your connection and try again."
                     : "Try another game name, clear the favorites filter, or use a shorter search.");
 
-            Theme.Text(g, title, Theme.H1, Theme.Text, new RectangleF(0, centerY + 50, ClientSize.Width, 28), StringAlignment.Center);
-            Theme.TextWrapped(g, body, Theme.Body, Theme.TextDim, new RectangleF(centerX - 190, centerY + 80, 380, 44));
+            Theme.DrawText(g, title, Theme.H1, Theme.Text, new RectangleF(0, centerY + 50, ClientSize.Width, 28), StringAlignment.Center);
+            Theme.DrawTextWrapped(g, body, Theme.Body, Theme.TextDim, new RectangleF(centerX - 190, centerY + 80, 380, 44));
         }
 
         private void PaintCard(Graphics g, Rectangle card, int index, DateTime now)
@@ -229,19 +229,19 @@ namespace ZachFreeOrbs
             }
             else
             {
-                Theme.Text(g, Theme.Initials(game.Name), Theme.H3, Color.FromArgb(225, 255, 255, 255), icon, StringAlignment.Center);
+                Theme.DrawText(g, Theme.Initials(game.Name), Theme.H3, Color.FromArgb(225, 255, 255, 255), icon, StringAlignment.Center);
             }
 
-            Theme.TextWrapped(g, game.Name, Theme.H3, Theme.Text,
+            Theme.DrawTextWrapped(g, game.Name, Theme.H3, Theme.Text,
                 new RectangleF(box.X + 66, box.Y + 14, box.Width - 100, 40));
-            Theme.Text(g, exe ?? "unavailable", Theme.Mono, Theme.TextFaint,
+            Theme.DrawText(g, exe ?? "unavailable", Theme.Mono, Theme.TextFaint,
                 new RectangleF(box.X + 66, box.Y + 56, box.Width - 90, 16), StringAlignment.Near);
 
             Rectangle fav = new Rectangle((int)box.Right - 36, (int)box.Y + 10, 26, 26);
-            Theme.Text(g, favorite ? "★" : "☆", Theme.H2, favorite ? Theme.Gold : Theme.TextFaint, fav, StringAlignment.Center);
+            Theme.DrawText(g, favorite ? "★" : "☆", Theme.H2, favorite ? Theme.Gold : Theme.TextFaint, fav, StringAlignment.Center);
 
             string badge = running ? "running" : "ready";
-            Theme.Text(g, badge, Theme.Tiny, running ? Theme.Accent2 : Theme.TextFaint,
+            Theme.DrawText(g, badge, Theme.Tiny, running ? Theme.Accent2 : Theme.TextFaint,
                 new RectangleF(box.X + 14, box.Bottom - 38, 90, 24), StringAlignment.Near);
 
             if (running)
@@ -257,7 +257,7 @@ namespace ZachFreeOrbs
             {
                 Theme.FillRound(g, launch, 9f, brush);
             }
-            Theme.Text(g, "Launch", Theme.Tiny, Color.FromArgb(11, 11, 18), launch, StringAlignment.Center);
+            Theme.DrawText(g, "Launch", Theme.Tiny, Color.FromArgb(11, 11, 18), launch, StringAlignment.Center);
 
             _hits.Add(new Hit { Index = index, Card = card, Launch = launch, Fav = fav });
         }
