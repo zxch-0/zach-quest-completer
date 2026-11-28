@@ -23,7 +23,7 @@ namespace ZachFreeOrbs
         private readonly Catalog _catalog = new Catalog();
         private readonly Engine _engine = new Engine();
         private readonly Prefs _prefs = PrefsStore.Load();
-        private readonly AuroraPainter _aurora = new AuroraPainter();
+        private readonly Backdrop _backdrop = new Backdrop();
         private readonly Timer _frame;
         private readonly Timer _discord;
         private readonly ToastHost _toasts;
@@ -99,12 +99,12 @@ namespace ZachFreeOrbs
             _engine.Changed += () => PostRefresh();
             _engine.Completed += session => OnCompleted(session);
 
-            _frame = new Timer { Interval = 33 };
+            _frame = new Timer { Interval = 40 };
             _frame.Tick += (s, e) =>
             {
                 if (!_prefs.Effects) return;
-                _aurora.Advance(0.016f);
-                Invalidate(new Rectangle(0, 0, Width, 120));
+                _backdrop.Advance(0.04f);
+                Invalidate();
             };
 
             _discord = new Timer { Interval = 5000 };
@@ -389,6 +389,12 @@ namespace ZachFreeOrbs
             }
         }
 
+        protected override void OnMouseMove(MouseEventArgs e)
+        {
+            base.OnMouseMove(e);
+            if (_prefs.Effects) _backdrop.SetPointer(e.Location);
+        }
+
         protected override void OnMouseDown(MouseEventArgs e)
         {
             base.OnMouseDown(e);
@@ -417,7 +423,7 @@ namespace ZachFreeOrbs
             {
                 Theme.Prepare(g);
 
-            if (_prefs.Effects) _aurora.Paint(g, ClientRectangle);
+            if (_prefs.Effects) _backdrop.Paint(g, ClientRectangle);
             else using (SolidBrush brush = new SolidBrush(Theme.Bg)) g.FillRectangle(brush, ClientRectangle);
 
             RectangleF mark = new RectangleF(18, 12, 30, 30);
@@ -452,7 +458,7 @@ namespace ZachFreeOrbs
                 g.FillEllipse(dot, status.X + 12, status.Y + 10, 6, 6);
             }
             Theme.DrawText(g, _discordOn ? "Discord detected" : "Discord not found",
-                Theme.Tiny, _discordOn ? Color.FromArgb(157, 245, 191) : Theme.TextDim,
+                Theme.Tiny, _discordOn ? Color.FromArgb(255, 190, 150) : Theme.TextDim,
                 new RectangleF(status.X + 24, status.Y, status.Width - 30, status.Height), StringAlignment.Near);
 
                 Theme.DrawText(g, _catalog.All.Count + " detectable games · " + _engine.Snapshot().Count + " active session(s)",

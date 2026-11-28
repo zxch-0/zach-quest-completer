@@ -7,23 +7,23 @@ namespace ZachFreeOrbs
 {
     internal static class Theme
     {
-        public static readonly Color Bg = Color.FromArgb(7, 7, 12);
-        public static readonly Color BgDeep = Color.FromArgb(4, 4, 8);
-        public static readonly Color Surface = Color.FromArgb(28, 255, 255, 255);
-        public static readonly Color SurfaceHover = Color.FromArgb(44, 255, 255, 255);
-        public static readonly Color SurfaceSolid = Color.FromArgb(18, 18, 26);
-        public static readonly Color SurfaceSolidHigh = Color.FromArgb(24, 24, 34);
-        public static readonly Color Border = Color.FromArgb(24, 255, 255, 255);
-        public static readonly Color BorderStrong = Color.FromArgb(44, 255, 255, 255);
-        public static readonly Color Text = Color.FromArgb(242, 241, 247);
-        public static readonly Color TextDim = Color.FromArgb(162, 160, 179);
-        public static readonly Color TextFaint = Color.FromArgb(108, 106, 125);
-        public static readonly Color Accent = Color.FromArgb(124, 92, 255);
-        public static readonly Color Accent2 = Color.FromArgb(34, 211, 238);
-        public static readonly Color Accent3 = Color.FromArgb(255, 77, 157);
-        public static readonly Color Gold = Color.FromArgb(255, 209, 102);
-        public static readonly Color Good = Color.FromArgb(74, 222, 128);
-        public static readonly Color Bad = Color.FromArgb(255, 107, 129);
+        public static readonly Color Bg = Color.FromArgb(9, 6, 8);
+        public static readonly Color BgDeep = Color.FromArgb(3, 2, 3);
+        public static readonly Color Surface = Color.FromArgb(26, 255, 80, 80);
+        public static readonly Color SurfaceHover = Color.FromArgb(42, 255, 90, 90);
+        public static readonly Color SurfaceSolid = Color.FromArgb(20, 13, 16);
+        public static readonly Color SurfaceSolidHigh = Color.FromArgb(30, 18, 22);
+        public static readonly Color Border = Color.FromArgb(26, 255, 90, 90);
+        public static readonly Color BorderStrong = Color.FromArgb(52, 255, 90, 90);
+        public static readonly Color Text = Color.FromArgb(246, 241, 242);
+        public static readonly Color TextDim = Color.FromArgb(178, 158, 162);
+        public static readonly Color TextFaint = Color.FromArgb(122, 100, 105);
+        public static readonly Color Accent = Color.FromArgb(255, 42, 74);
+        public static readonly Color Accent2 = Color.FromArgb(255, 96, 60);
+        public static readonly Color Accent3 = Color.FromArgb(178, 16, 52);
+        public static readonly Color Gold = Color.FromArgb(255, 186, 60);
+        public static readonly Color Good = Color.FromArgb(255, 150, 70);
+        public static readonly Color Bad = Color.FromArgb(255, 60, 84);
 
         public static readonly Font H1 = Make(17f, FontStyle.Bold);
         public static readonly Font H2 = Make(11f, FontStyle.Bold);

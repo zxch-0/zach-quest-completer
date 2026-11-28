@@ -66,7 +66,7 @@ Nothing else. The app targets `anycpu` and only uses in-box assemblies.
 
 - **Rich Presence** is experimental: it publishes an activity over the Discord IPC, but does not
   validate quests on its own.
-- Visual effects (animated aurora, cursor glow, card reveals) can be disabled in the settings; the
+- Visual effects (drifting embers, red spotlight, card reveals) can be disabled in the settings; the
   grid stays virtualized and only paints visible rows either way.
 - Independent project, not affiliated with Discord Inc.
 
